@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikon acara Kampus (topi toga minimalis) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M3,10 L12,5.5 L21,10 L12,14.5 Z M6.5,12 V16.5 C6.5,18 9,19.5 12,19.5 C15,19.5 17.5,18 17.5,16.5 V12 M20,10.5 V16"
+        android:strokeWidth="1.9"
+        android:strokeColor="#000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

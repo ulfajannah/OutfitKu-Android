@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    FILE: item_kategori.xml
+    FUNGSI: Layout 1 baris distribusi kategori di halaman Statistik.
+    Menampilkan nama kategori + progress bar + jumlah.
+    DIGUNAKAN OLEH: KategoriAdapter di RecyclerView.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingVertical="8dp">
+
+    <TextView
+        android:id="@+id/tv_nama_kategori"
+        android:layout_width="80dp"
+        android:layout_height="wrap_content"
+        android:text="Atasan"
+        android:textColor="@color/text_main"
+        android:textSize="@dimen/text_size_medium" />
+
+    <ProgressBar
+        android:id="@+id/progress_kategori"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="0dp"
+        android:layout_height="8dp"
+        android:layout_weight="1"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:progressTint="@color/brown_primary" />
+
+    <TextView
+        android:id="@+id/tv_jumlah_kategori"
+        android:layout_width="40dp"
+        android:layout_height="wrap_content"
+        android:gravity="end"
+        android:text="5"
+        android:textColor="@color/text_secondary"
+        android:textSize="@dimen/text_size_small" />
+</LinearLayout>

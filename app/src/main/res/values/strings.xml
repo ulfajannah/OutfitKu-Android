@@ -1,0 +1,468 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    FILE: strings.xml
+    FUNGSI: Menyimpan seluruh teks antarmuka aplikasi OutfitKu dalam bahasa Indonesia.
+    Mendukung poin 3.6 UAS (tanpa hard-coded text di layout).
+-->
+<resources>
+
+    <!-- ===== 1. IDENTITAS APLIKASI ===== -->
+    <string name="app_name">OutfitKu</string>
+    <string name="app_tagline">Smart Closet, Better Outfit</string>
+    <string name="versi_app">Versi 1.0.0</string>
+
+    <!-- ===== 2. LAYAR LOGIN & REGISTRASI ===== -->
+    <string name="login_title">Selamat Datang Kembali</string>
+    <string name="login_subtitle">Buka lemari digitalmu dan padu padankan outfit terbaik dari pakaian yang sudah kamu miliki.</string>
+    <string name="login_title_app">Masuk ke OutfitKu</string>
+    <string name="label_login_email">Masuk dengan Email</string>
+    <string name="btn_google">Lanjutkan dengan Google</string>
+    <string name="label_atau">atau</string>
+    <string name="register_title">Buat Akun Baru</string>
+    <string name="register_subtitle">Mulai perjalanan gayamu hari ini</string>
+
+    <string name="title_login_email">Masuk Email</string>
+    <string name="subtitle_login_email">Masuk untuk mengakses lemari, look tersimpan, dan kalender outfitmu.</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_full_name">Nama Lengkap</string>
+    <string name="hint_confirm_password">Konfirmasi Kata Sandi</string>
+    <string name="label_ingat_saya">Ingat saya</string>
+    <string name="label_remember">Ingat saya</string>
+    <string name="label_lupa_password">Lupa password?</string>
+    <string name="btn_login">Masuk</string>
+    <string name="btn_masuk">Masuk</string>
+    <string name="btn_register">Daftar</string>
+    <string name="btn_forgot_password">Lupa Kata Sandi?</string>
+    <string name="text_no_account">Belum punya akun? Daftar</string>
+    <string name="text_have_account">Sudah punya akun? Masuk</string>
+
+    <string name="title_register">Daftar Akun</string>
+    <string name="subtitle_register">Buat akun baru untuk mengelola lemari digital pribadimu.</string>
+    <string name="hint_register_email">Email</string>
+    <string name="hint_register_password">Password (min. 6 karakter)</string>
+    <string name="hint_register_confirm">Konfirmasi Password</string>
+
+    <string name="title_reset_password">Reset Password</string>
+    <string name="desc_reset_password">Masukkan email akunmu. Kami akan mengirimkan tautan untuk membuat password baru.</string>
+    <string name="msg_reset_desc">Masukkan email akunmu. Kami akan mengirimkan tautan untuk membuat password baru.</string>
+    <string name="btn_kirim_reset">Kirim Link Reset</string>
+    <string name="btn_kirim">Kirim</string>
+    <string name="msg_reset_terkirim">Link reset password telah dikirim ke %1$s. Silakan periksa kotak masuk emailmu.</string>
+    <string name="msg_reset_sent">Link reset sudah dikirim ke emailmu. Cek kotak masuk ya!</string>
+    <string name="msg_reset_failed">Gagal mengirim email reset. Pastikan email terdaftar dan koneksi aktif.</string>
+
+    <!-- Pesan Error Autentikasi -->
+    <string name="error_unknown">Terjadi kesalahan. Silakan coba lagi.</string>
+    <string name="error_google_failed">Login Google gagal. Pastikan akun Google aktif di perangkat dan internet terhubung.</string>
+    <string name="error_email_kosong">Email wajib diisi</string>
+    <string name="error_email_tidak_valid">Format email tidak valid</string>
+    <string name="error_email_belum_terdaftar">Email ini belum terdaftar. Silakan daftar terlebih dahulu.</string>
+    <string name="error_email_atau_password_salah">Email atau password salah</string>
+    <string name="error_password_kosong">Password wajib diisi</string>
+    <string name="error_password_terlalu_pendek">Password minimal 6 karakter</string>
+    <string name="error_tidak_ada_internet">Tidak ada koneksi internet</string>
+    <string name="error_tidak_diketahui">Terjadi kesalahan. Coba lagi.</string>
+    <string name="error_name_empty">Nama tidak boleh kosong</string>
+    <string name="error_name_short">Nama minimal 2 karakter</string>
+    <string name="error_confirm_empty">Konfirmasi password wajib diisi</string>
+    <string name="error_email_empty">Email tidak boleh kosong</string>
+    <string name="error_email_invalid">Format email tidak valid</string>
+    <string name="error_password_empty">Kata sandi tidak boleh kosong</string>
+    <string name="error_password_short">Kata sandi minimal 6 karakter</string>
+    <string name="error_password_mismatch">Konfirmasi password tidak cocok</string>
+    <string name="error_auth_failed">Email atau kata sandi salah</string>
+    <string name="error_email_exists">Email ini sudah terdaftar</string>
+    <string name="error_network">Tidak ada koneksi internet</string>
+    <string name="msg_email_soon">Masuk dengan Email</string>
+    <string name="msg_register_soon">Daftar akun</string>
+
+    <!-- ===== 3. LAYAR HOME (BERANDA) ===== -->
+    <string name="eyebrow_closet_glance">Lemari Kamu Sekilas</string>
+    <string name="greeting_morning">Selamat pagi.</string>
+    <string name="greeting_afternoon">Selamat siang.</string>
+    <string name="greeting_evening">Selamat malam.</string>
+    <string name="home_hello">Halo, %1$s!</string>
+    <string name="default_name">Fashionista</string>
+    <string name="home_sub_title">Siap mix &amp; match pakaian hari ini?</string>
+    <string name="home_summary_format">Halo %1$s · %2$d pakaian · %3$d look</string>
+    <string name="btn_add_short">Tambah</string>
+
+    <string name="label_look_hari_ini">LOOK HARI INI</string>
+    <string name="text_look_ready">Buat look hari ini</string>
+    <string name="text_look_desc">Padu padan cerdas dari koleksi pakaian yang sudah kamu miliki.</string>
+    <string name="btn_buat_outfit">Racik Outfit</string>
+    <string name="btn_pakai_sekarang">Pakai Hari Ini</string>
+    <string name="text_lihat_detail">Lihat Detail</string>
+    <string name="text_lihat_semua">Lihat semua</string>
+    <string name="msg_no_look_yet">Lemarimu belum terisi. Yuk tambahkan pakaian pertamamu untuk mulai meracik outfit!</string>
+    <string name="msg_ready_to_style">Kamu sudah punya %1$d pakaian di lemari. Yuk racik look pertamamu hari ini!</string>
+    <string name="home_ticker_format">%1$d PAKAIAN  ·  %2$d LOOK TERSIMPAN  ·  %3$d KALI DIPAKAI</string>
+
+    <string name="title_shortcut">Aksi Cepat</string>
+    <string name="label_shortcut_buat">Buat Outfit</string>
+    <string name="label_saved_looks">Koleksi Look</string>
+    <string name="label_shortcut_statistik">Statistik</string>
+    <string name="label_baru_ditambahkan">Baru Ditambahkan</string>
+    <string name="label_jarang_dipakai">Lama Tidak Dipakai</string>
+    <string name="desc_jarang_dipakai">Beri giliran pakaian yang sudah lama di lemari</string>
+    <string name="text_total_pakaian">%1$d pakaian tersimpan</string>
+    <string name="msg_detail_soon">Membuka detail look</string>
+    <string name="msg_pengaturan_soon">Membuka pengaturan</string>
+
+    <!-- ===== 4. LAYAR LEMARI (WARDROBE) ===== -->
+    <string name="title_lemari">Lemari Pakaian</string>
+    <string name="hint_cari_pakaian">Cari nama, bahan, atau warna...</string>
+    <string name="label_wardrobe_overview">Ringkasan Lemari</string>
+    <string name="label_lemari_count_of">%1$d koleksi pakaian</string>
+    <string name="label_sort_terbaru">Terbaru</string>
+    <string name="label_sort_sering">Sering Dipakai</string>
+    <string name="label_sort_jarang">Jarang Dipakai</string>
+    <string name="label_sort_nama">Nama A-Z</string>
+    <string name="label_urutkan">Urutkan</string>
+
+    <string name="filter_semua">Semua</string>
+    <string name="filter_atasan">Atasan</string>
+    <string name="filter_bawahan">Bawahan</string>
+    <string name="filter_outer">Outer</string>
+    <string name="filter_dress">Dress</string>
+    <string name="filter_sepatu">Sepatu</string>
+    <string name="filter_aksesoris">Aksesoris</string>
+    <string name="filter_favorit">Favorit</string>
+
+    <string name="warna_hitam">Hitam</string>
+    <string name="warna_putih">Putih</string>
+    <string name="warna_abu">Abu-abu</string>
+    <string name="warna_krem">Krem</string>
+    <string name="warna_cokelat">Cokelat</string>
+    <string name="warna_navy">Navy</string>
+    <string name="warna_merah">Merah</string>
+    <string name="warna_oranye">Oranye</string>
+    <string name="warna_kuning">Kuning</string>
+    <string name="warna_hijau">Hijau</string>
+    <string name="warna_biru">Biru</string>
+    <string name="warna_ungu">Ungu</string>
+    <string name="warna_pink">Pink</string>
+
+    <string name="empty_lemari_title">Lemarimu masih kosong</string>
+    <string name="empty_lemari_desc">Foto atau unggah pakaian pertamamu untuk mulai membangun katalog lemari digitalmu.</string>
+    <string name="btn_tambah_pertama">Tambah Pakaian</string>
+    <string name="text_tidak_ditemukan">Tidak ada pakaian yang cocok dengan pencarian atau filtermu.</string>
+    <string name="btn_reset_filter">Reset Filter</string>
+    <string name="msg_tambah_soon">Tambah pakaian</string>
+
+    <!-- ===== 5. FORM TAMBAH & EDIT PAKAIAN ===== -->
+    <string name="title_tambah_pakaian">Tambah Pakaian</string>
+    <string name="title_tambah">Tambah Pakaian</string>
+    <string name="title_edit_pakaian">Edit Pakaian</string>
+    <string name="hint_nama_pakaian">Nama pakaian (mis. Kemeja Linen Putih)</string>
+    <string name="label_foto_pakaian">Foto Pakaian</string>
+    <string name="hint_upload_foto">Ketuk tombol di bawah untuk mengambil foto atau memilih dari galeri</string>
+    <string name="btn_kamera">Kamera</string>
+    <string name="btn_galeri">Galeri</string>
+    <string name="btn_pilih_foto">Ubah Foto</string>
+    <string name="label_kategori">Kategori</string>
+    <string name="label_warna">Warna Dominan</string>
+    <string name="btn_ubah_warna">Ubah</string>
+    <string name="title_pilih_warna">Pilih Warna Pakaian</string>
+    <string name="label_bahan">Bahan</string>
+    <string name="label_acara">Cocok untuk acara</string>
+    <string name="label_catatan">Catatan (opsional)</string>
+    <string name="hint_catatan">Misal: cocok dipadukan dengan celana bahan krem</string>
+    <string name="btn_simpan">Simpan Pakaian</string>
+    <string name="btn_simpan_edit">Simpan Perubahan</string>
+    <string name="btn_batal">Batal</string>
+
+    <string name="select_kategori">Pilih Kategori</string>
+    <string name="select_bahan">Pilih Bahan</string>
+    <string name="select_acara">Pilih Acara</string>
+
+    <string name="error_kategori_kosong">Kategori wajib dipilih</string>
+    <string name="error_foto_kosong">Foto pakaian wajib ditambahkan terlebih dahulu</string>
+    <string name="msg_berhasil_simpan">Pakaian berhasil ditambahkan ke lemari!</string>
+    <string name="msg_berhasil_edit">Perubahan pakaian berhasil disimpan!</string>
+    <string name="msg_izin_kamera_ditolak">Izin kamera ditolak. Kamu tetap bisa memilih foto dari galeri.</string>
+
+    <string name="kategori_atasan">Atasan</string>
+    <string name="kategori_bawahan">Bawahan</string>
+    <string name="kategori_outer">Outer</string>
+    <string name="kategori_dress">Dress</string>
+    <string name="kategori_sepatu">Sepatu</string>
+    <string name="kategori_aksesoris">Aksesoris</string>
+    <string name="bahan_katun">Katun</string>
+    <string name="bahan_denim">Denim</string>
+    <string name="bahan_linen">Linen</string>
+    <string name="bahan_wol">Wol</string>
+    <string name="bahan_rajut">Rajut</string>
+    <string name="bahan_sintetis">Sintetis / Poliester</string>
+    <string name="bahan_kulit">Kulit</string>
+
+    <string name="acara_kasual">Kasual</string>
+    <string name="acara_kerja">Kerja</string>
+    <string name="acara_kencan">Kencan</string>
+    <string name="acara_formal">Formal</string>
+    <string name="acara_kampus">Kampus</string>
+    <string name="acara_santai">Santai</string>
+    <string name="acara_olahraga">Olahraga</string>
+
+    <!-- ===== 6. LAYAR DETAIL PAKAIAN ===== -->
+    <string name="title_detail">Detail Pakaian</string>
+    <string name="btn_pakai_hari_ini">Pakai Hari Ini</string>
+    <string name="btn_edit">Edit</string>
+    <string name="btn_hapus">Hapus</string>
+    <string name="label_dipakai">Total Dipakai</string>
+    <string name="label_terakhir">Terakhir Pakai</string>
+    <string name="text_dipakai">%1$d kali dipakai</string>
+    <string name="text_terakhir_dipakai">Terakhir: %1$s</string>
+    <string name="text_hari_lalu">%1$d hari lalu</string>
+    <string name="title_konfirmasi_hapus">Hapus Pakaian?</string>
+    <string name="msg_konfirmasi_hapus">Pakaian ini akan dihapus secara permanen dari lemarimu.</string>
+    <string name="msg_konfirmasi_hapus_dengan_look">Pakaian ini juga terhubung ke %1$d look tersimpan. Yakin ingin menghapusnya secara permanen?</string>
+    <string name="btn_ya_hapus">Ya, Hapus</string>
+    <string name="btn_tidak">Tidak</string>
+    <string name="msg_pemakaian_dicatat">Pemakaian dicatat untuk hari ini!</string>
+
+    <!-- ===== 7. FITUR BUAT OUTFIT STUDIO ===== -->
+    <string name="title_buat">Buat Outfit</string>
+    <string name="title_buat_outfit">Buat Outfit</string>
+    <string name="eyebrow_what_for">Untuk acara apa?</string>
+    <string name="subtitle_buat">Pilih suasana acaramu atau susun kombinasi langsung dari lemarimu.</string>
+    <string name="subtitle_buat_outfit">Pilih acara untuk mendapatkan rekomendasi:</string>
+    <string name="mode_pintar">Rekomendasi Pintar</string>
+    <string name="mode_manual">Susun Manual</string>
+
+    <string name="occasion_kasual">Kasual</string>
+    <string name="occasion_kasual_desc">Santai &amp; rapi tiap hari</string>
+    <string name="occasion_kerja">Kerja</string>
+    <string name="occasion_kerja_desc">Rapi tapi tetap nyaman</string>
+    <string name="occasion_kencan">Kencan</string>
+    <string name="occasion_kencan_desc">Effortless &amp; memikat</string>
+    <string name="occasion_formal">Formal</string>
+    <string name="occasion_formal_desc">Elegan untuk acara resmi</string>
+    <string name="occasion_kampus">Kampus</string>
+    <string name="occasion_kampus_desc">Praktis &amp; tetap stylish</string>
+    <string name="occasion_olahraga">Olahraga</string>
+    <string name="occasion_olahraga_desc">Ringan &amp; bebas bergerak</string>
+
+    <string name="eyebrow_anchor_item">Item Utama (Opsional)</string>
+    <string name="label_anchor_bebas">Acak Bebas</string>
+    <string name="eyebrow_style_help">Tampilan Hasil</string>
+    <string name="mode_outfit_saja">Outfit Saja</string>
+    <string name="mode_panduan_gaya">Panduan Gaya</string>
+    <string name="hint_panduan_gaya">Menampilkan alasan kecocokan warna, tips pemakaian, dan cek cermin.</string>
+
+    <string name="btn_generate">Racik Outfit</string>
+    <string name="btn_lanjut_generate">Lanjut</string>
+    <string name="btn_reshuffle">Acak Ulang</string>
+    <string name="btn_acak_ulang">Acak Ulang</string>
+    <string name="btn_save_look">Simpan Look</string>
+    <string name="btn_simpan_look">Simpan Look</string>
+    <string name="title_hasil_rekomendasi">Rekomendasi Untukmu</string>
+    <string name="title_manual_canvas">Kanvas Padu Padan</string>
+    <string name="subtitle_manual_canvas">Ketuk slot di bawah untuk memilih pakaian dari lemarimu secara manual.</string>
+    <string name="label_slot_atasan">Atasan / Dress</string>
+    <string name="label_slot_bawahan">Bawahan</string>
+    <string name="label_slot_outer">Outer (Opsional)</string>
+    <string name="label_slot_sepatu">Sepatu (Opsional)</string>
+    <string name="label_ketuk_pilih">Ketuk untuk pilih</string>
+    <string name="label_ketuk_ganti">Ketuk item untuk ganti</string>
+
+    <string name="label_alasan">Alasan: %1$s</string>
+    <string name="text_alasan_outfit">Alasan: %1$s</string>
+    <string name="msg_tidak_cukup_data">Belum cukup pakaian untuk kombinasi ini. Tambahkan minimal 1 Atasan &amp; 1 Bawahan (atau Dress) terlebih dahulu.</string>
+    <string name="msg_data_kurang">Belum cukup pakaian untuk kombinasi ini. Tambahkan Atasan &amp; Bawahan (atau Dress) dulu ya!</string>
+    <string name="error_outfit_gagal">Belum ada pakaian yang cocok untuk acara ini. Tambahkan atasan atau bawahan dulu ya!</string>
+    <string name="msg_look_disimpan">Look berhasil disimpan ke Koleksi!</string>
+    <string name="title_simpan_look_dialog">Beri Nama Look Ini</string>
+    <string name="hint_nama_look">Contoh: Look Ngopi Sore</string>
+
+    <!-- ===== 8. SAVED LOOKS & KALENDER ===== -->
+    <string name="title_looks">Looks</string>
+    <string name="title_saved_looks">Looks Tersimpan</string>
+    <string name="tab_koleksi">Koleksi</string>
+    <string name="tab_kalender">Kalender</string>
+    <string name="empty_koleksi_title">Belum ada look tersimpan</string>
+    <string name="empty_koleksi_desc">Racik outfit di tab Buat lalu ketuk Simpan Look untuk membangun lookbook pribadimu.</string>
+    <string name="btn_gunakan_lagi">Gunakan Lagi</string>
+    <string name="btn_pakai_outfit">Pakai Outfit Ini</string>
+    <string name="label_ringkasan_kalender">Aktivitas Bulan Ini</string>
+    <string name="btn_catat_outfit">Catat Outfit di Tanggal Ini</string>
+    <string name="title_pilih_catat_outfit">Catat Outfit yang Dipakai</string>
+    <string name="empty_tanggal_desc">Belum ada catatan pakaian atau look di tanggal ini.</string>
+    <string name="msg_catatan_tanggal_tersimpan">Outfit berhasil dicatat ke kalender!</string>
+
+    <string name="hari_sen">Sen</string>
+    <string name="hari_sel">Sel</string>
+    <string name="hari_rab">Rab</string>
+    <string name="hari_kam">Kam</string>
+    <string name="hari_jum">Jum</string>
+    <string name="hari_sab">Sab</string>
+    <string name="hari_min">Min</string>
+
+    <!-- Bottom Navigation Labels -->
+    <string name="nav_home">Home</string>
+    <string name="nav_lemari">Lemari</string>
+    <string name="nav_buat">Buat</string>
+    <string name="nav_looks">Looks</string>
+    <string name="nav_profil">Profil</string>
+
+    <!-- ===== 9. DETAIL LOOK ===== -->
+    <string name="title_detail_look">Detail Look</string>
+    <string name="label_pakaian_di_look">Pakaian dalam Look Ini</string>
+    <string name="label_alasan_look">Alasan Kombinasi</string>
+    <string name="label_rating">Beri Rating Look Ini</string>
+    <string name="btn_pakai_semua">Pakai Semua Hari Ini</string>
+
+    <!-- ===== 10. PROFIL, EDIT PROFIL, STATISTIK, PENGATURAN, BANTUAN ===== -->
+    <string name="title_profil">Profil Saya</string>
+    <string name="label_ketuk_edit_profil">Ketuk untuk ubah nama tampilan</string>
+    <string name="label_total_pakaian">Pakaian</string>
+    <string name="label_total_outfit">Looks</string>
+    <string name="label_favorit">Favorit</string>
+    <string name="label_total_pakai">Dipakai</string>
+    <string name="label_hari_aktif">Hari Aktif</string>
+
+    <string name="menu_statistik">Statistik Penggunaan</string>
+    <string name="menu_statistik_desc">Lihat distribusi kategori &amp; pakaian terfavorit</string>
+    <string name="menu_notifikasi">Pengingat</string>
+    <string name="menu_notifikasi_desc">Atur pengingat outfit harian &amp; mode gelap</string>
+    <string name="menu_akun">Edit Profil</string>
+    <string name="menu_tentang">Bantuan &amp; Tentang</string>
+    <string name="menu_tentang_desc">Panduan singkat, privasi data, dan kirim masukan</string>
+    <string name="btn_logout">Keluar Akun</string>
+    <string name="label_notifikasi_outfit">Pengingat Outfit Harian</string>
+
+    <string name="title_konfirmasi_logout">Keluar dari Akun?</string>
+    <string name="msg_konfirmasi_logout">Kamu akan keluar dari sesi saat ini. Koleksi pakaian lokalmu tetap aman tersimpan di perangkat ini.</string>
+    <string name="btn_ya_logout">Ya, Keluar</string>
+
+    <string name="title_edit_profil">Edit Profil</string>
+    <string name="label_email">Email Terdaftar</string>
+    <string name="desc_email_readonly">Email terhubung dengan akun autentikasi dan tidak dapat diubah langsung dari aplikasi.</string>
+    <string name="label_nama_baru">Nama Tampilan</string>
+    <string name="hint_nama_baru">Masukkan nama tampilanmu</string>
+    <string name="btn_simpan_perubahan">Simpan Perubahan</string>
+    <string name="error_nama_kosong">Nama tidak boleh kosong</string>
+    <string name="error_nama_terlalu_pendek">Nama minimal 2 karakter</string>
+    <string name="error_nama_terlalu_panjang">Nama maksimal 30 karakter</string>
+    <string name="msg_profil_disimpan">Profil berhasil diperbarui!</string>
+
+    <string name="title_statistik">Statistik Lemari</string>
+    <string name="label_rating_rata">Rating Look</string>
+    <string name="label_distribusi_kategori">Distribusi Kategori</string>
+    <string name="label_top_pakai">Top 5 Paling Sering Dipakai</string>
+    <string name="label_pakaian_favorit">Pakaian Favorit</string>
+    <string name="label_pakaian_menganggur">Lama Tidak Dipakai (&gt;30 Hari)</string>
+    <string name="empty_statistik_kategori">Belum ada data kategori. Tambahkan pakaian pertamamu dulu ya.</string>
+    <string name="empty_statistik_top">Belum ada catatan pemakaian. Ketuk Pakai Hari Ini pada pakaianmu!</string>
+    <string name="empty_statistik_favorit">Belum ada pakaian favorit. Ketuk ikon hati pada pakaian kesukaanmu.</string>
+    <string name="empty_statistik_menganggur">Bagus! Semua pakaianmu masih aktif dipakai.</string>
+
+    <string name="title_pengaturan">Pengaturan</string>
+    <string name="label_dark_mode">Mode Gelap (Warm Espresso)</string>
+    <string name="desc_dark_mode">Tampilan gelap bernuansa cokelat hangat yang nyaman di malam hari</string>
+    <string name="label_pengingat">Pengingat Outfit Harian</string>
+    <string name="desc_pengingat">Notifikasi otomatis setiap pukul 07:00 pagi untuk memilih outfit</string>
+    <string name="btn_tes_notifikasi">Kirim Tes Notifikasi</string>
+    <string name="msg_pengingat_aktif">Pengingat harian aktif setiap pukul 07:00 pagi</string>
+    <string name="msg_pengingat_nonaktif">Pengingat harian dimatikan</string>
+    <string name="msg_izin_notifikasi_ditolak">Izin notifikasi ditolak. Aktifkan di pengaturan perangkat jika ingin menerima pengingat.</string>
+    <string name="notif_channel_name">Pengingat OutfitKu</string>
+    <string name="notif_channel_desc">Pengingat harian untuk memilih dan mencatat outfit</string>
+    <string name="notif_title">Waktunya Pilih Outfit Hari Ini!</string>
+    <string name="notif_body">Buka OutfitKu dan racik padu padan terbaik dari lemarimu hari ini.</string>
+    <string name="label_tentang">Tentang OutfitKu</string>
+    <string name="desc_tentang">OutfitKu adalah aplikasi lemari pakaian digital pribadi yang membantumu mengelola koleksi pakaian, meracik padu padan outfit cerdas berdasarkan acara, dan melacak riwayat pemakaian di kalender.</string>
+    <string name="btn_tutup">Tutup</string>
+
+    <string name="title_bantuan">Bantuan &amp; Tentang</string>
+    <string name="desc_app_short">OutfitKu membantumu mendata koleksi pakaian pribadimu, mendapatkan rekomendasi padu padan outfit yang selaras, dan melacak statistik pemakaian tanpa ribet.</string>
+    <string name="label_faq">Pertanyaan Umum</string>
+    <string name="faq1_q">Bagaimana cara menambah pakaian?</string>
+    <string name="faq1_a">Buka tab Lemari lalu tekan tombol Tambah (+), atau tekan tombol + Tambah di Home. Kamu dapat memotret langsung dengan kamera atau memilih foto dari galeri.</string>
+    <string name="faq2_q">Bagaimana OutfitKu memilih kombinasi pakaian?</string>
+    <string name="faq2_a">Mesin rekomendasi menganalisis kecocokan acara, harmoni warna (netral, analogus, komplementer), serta memprioritaskan pakaian yang sudah lama tidak kamu pakai.</string>
+    <string name="faq3_q">Apakah foto dan data lemariku aman?</string>
+    <string name="faq3_a">Ya. Semua foto dan catatan pakaian disimpan secara lokal dan pribadi di perangkatmu, terpisah berdasarkan akun yang masuk.</string>
+    <string name="btn_kirim_masukan">Kirim Masukan via Email</string>
+    <string name="msg_tidak_ada_email">Tidak ada aplikasi email yang terpasang di perangkat ini.</string>
+    <string name="footer_copyright">© 2026 OutfitKu · Smart Closet, Better Outfit</string>
+
+
+    <!-- ===== MENU KEAMANAN DI PROFIL ===== -->
+    <string name="menu_keamanan">Keamanan Akun</string>
+    <string name="title_ubah_password">Ubah Password</string>
+    <string name="desc_ubah_password">Kami akan mengirim link untuk membuat password baru ke email:\n%1$s</string>
+
+
+    <!-- ===== 11. PESAN UMUM ===== -->
+    <string name="msg_berhasil_hapus">Pakaian dihapus</string>
+    <string name="msg_berhasil_login">Selamat datang kembali!</string>
+    <string name="msg_berhasil_register">Akun berhasil dibuat</string>
+    <string name="msg_logout">Sampai jumpa lagi!</string>
+
+    <!-- ===== HALAMAN PENGINGAT / NOTIFIKASI ===== -->
+    <string name="title_pengingat">Pengingat</string>
+    <string name="label_pengingat_harian">Pengingat Outfit Harian</string>
+    <string name="desc_pengingat_harian">Terima pengingat untuk memilih outfit setiap pagi</string>
+    <string name="label_jam_pengingat">Dijadwalkan setiap hari pukul 07:00</string>
+    <string name="label_privasi">Privasi</string>
+    <string name="desc_privasi_notifikasi">Notifikasi diproses lokal di perangkatmu, tanpa internet.</string>
+    <string name="btn_uji_notifikasi">Uji Notifikasi Sekarang</string>
+    <string name="msg_notif_terkirim">Notifikasi uji terkirim! Cek bar notifikasi.</string>
+    <string name="msg_izin_notif_ditolak">Izin notifikasi ditolak. Aktifkan di Pengaturan aplikasi.</string>
+    <string name="notif_uji_judul">OutfitKu</string>
+    <string name="notif_uji_isi">Saatnya memilih outfit untuk hari ini!</string>
+    <string name="channel_pengingat">Pengingat Outfit</string>
+    <string name="channel_pengingat_desc">Pengingat harian untuk memilih outfit</string>
+
+
+    <!-- ===== ARRAY KATEGORI (untuk AutoComplete) ===== -->
+    <string-array name="kategori_pakaian">
+        <item>Atasan</item>
+        <item>Bawahan</item>
+        <item>Outer</item>
+        <item>Dress</item>
+        <item>Sepatu</item>
+        <item>Aksesoris</item>
+        <item>Hijab</item>
+        <item>Olahraga</item>
+        <item>Lainnya</item>
+    </string-array>
+
+    <string name="warna_tan">Tan</string>
+    <string name="warna_olive">Olive</string>
+    <string name="warna_teal">Teal</string>
+
+    <!-- ===== HALAMAN BUAT OUTFIT (REVISI) ===== -->
+    <string name="label_pilih_acara">Pilih Acara</string>
+    <string name="label_pilih_mode">Pilih Mode Kombinasi</string>
+    <string name="btn_racik_outfit">Racik Outfit</string>
+    <string name="mode_atasan_bawahan">Atasan + Bawahan</string>
+    <string name="mode_atasan_bawahan_sepatu">Atasan + Bawahan + Sepatu</string>
+    <string name="mode_atasan_bawahan_outer">Atasan + Bawahan + Outer</string>
+    <string name="mode_atasan_bawahan_sepatu_outer">Atasan + Bawahan + Sepatu + Outer</string>
+    <string name="mode_atasan_bawahan_hijab">Atasan + Bawahan + Hijab</string>
+    <string name="mode_atasan_bawahan_sepatu_hijab">Atasan + Bawahan + Sepatu + Hijab</string>
+    <string name="mode_dress">Dress Saja</string>
+    <string name="mode_dress_sepatu">Dress + Sepatu</string>
+    <string name="mode_dress_outer">Dress + Outer</string>
+
+
+    <!-- ===== FOOTER URUTAN DI HALAMAN BUAT ===== -->
+    <string name="label_urutan">Urutkan Berdasarkan</string>
+    <string name="urutan_semua">Semua</string>
+    <string name="urutan_sangat_cocok">Sangat Cocok</string>
+    <string name="urutan_cocok">Cocok</string>
+    <string name="urutan_cukup">Cukup</string>
+    <string name="urutan_kurang">Kurang Cocok</string>
+
+
+    <!-- ===== CATATAN FALLBACK DI HALAMAN BUAT ===== -->
+    <string name="msg_racik_fallback"> (dipilih dari koleksi umum lemarimu)</string>
+
+    <!-- ===== SUDAH DIPAKAI (14 HARI) ===== -->
+    <string name="label_sudah_dipakai">Sudah Dipakai</string>
+    <string name="desc_sudah_dipakai">2 minggu terakhir</string>
+    <string name="empty_sudah_dipakai">Belum ada pakaian yang dipakai dalam 2 minggu terakhir</string>
+</resources>

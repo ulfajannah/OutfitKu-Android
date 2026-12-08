@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    FILE: bg_avatar.xml
+    FUNGSI: Background lingkaran untuk avatar profil.
+    Warna cokelat terakota sesuai tema OutfitKu.
+    Digunakan di tv_avatar (TextView yang menampilkan inisial nama).
+    Bentuk oval dengan ukuran 72x72 dp.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/brown_primary" />
+    <size
+        android:width="72dp"
+        android:height="72dp" />
+</shape>

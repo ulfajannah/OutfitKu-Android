@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    FILE: colors.xml
+    FUNGSI: Palet warna utama OutfitKu (Light Mode).
+    Tema: Krem Hangat & Terakota Editorial.
+    Sesuai panduan:
+      - Background: #F7F3EC
+      - Surface:    #FFFFFF
+      - Text:       #2B2623
+      - Accent:     #B5651D (Terakota)
+-->
+<resources>
+
+    <!-- ===== 1. WARNA LATAR (Background) ===== -->
+    <color name="cream_background">#F7F3EC</color> <!-- Latar Belakang Utama -->
+    <color name="cream_chip">#EFE8DC</color>       <!-- Latar Belakang Chip & Pill -->
+    <color name="surface_elevated">#FCF9F4</color> <!-- Permukaan dengan sedikit elevasi -->
+
+    <!-- ===== 2. WARNA KARTU & PERMUKAAN (Surface) ===== -->
+    <color name="white_surface">#FFFFFF</color>    <!-- Permukaan Kartu / Dialog / Input -->
+    <color name="tan_look_card">#E4BA7E</color>    <!-- Kartu rekomendasi look -->
+    <color name="tan_look_light">#F6E9DD</color>   <!-- Latar aksen kartu lembut -->
+    <color name="tan_border">#D49B6A</color>       <!-- Border kartu look -->
+
+    <!-- ===== 3. WARNA UTAMA & AKSEN (Primary & Terracotta Accent) ===== -->
+    <color name="terakota_accent">#B5651D</color> <!-- Aksen Terakota Utama -->
+    <color name="brown_primary">#B5651D</color>   <!-- Warna Primer Tombol & Aksi -->
+    <color name="brown_pressed">#964F13</color>   <!-- State Tekan Tombol Primer -->
+    <color name="brown_deep">#2B2623</color>      <!-- Kontras gelap elegan -->
+    <color name="camel_accent">#B5651D</color>    <!-- Aksen Pendukung Terakota -->
+    <color name="terakota_soft">#F6E7DD</color>   <!-- Wadah/Badge Aksen Lembut -->
+    <color name="espresso_ink">#2B2623</color>    <!-- Ikon & Tinta Tajam -->
+
+    <!-- ===== 4. WARNA TEKS (Text) ===== -->
+    <color name="text_main">#2B2623</color>       <!-- Teks Utama (#2B2623) -->
+    <color name="text_secondary">#6E6259</color>  <!-- Teks Sekunder & Keterangan -->
+    <color name="text_muted">#9A8F86</color>      <!-- Teks Placeholder & Hint -->
+    <color name="text_on_primary">#FFFFFF</color> <!-- Teks di atas Elemen Terakota -->
+
+    <!-- ===== 5. WARNA GARIS & PEMISAH ===== -->
+    <color name="outline_soft">#E4DDD2</color>    <!-- Stroke / Garis Tepi Halus -->
+    <color name="divider_soft">#ECE5DA</color>    <!-- Pembatas Antar Komponen -->
+
+    <!-- ===== 6. UBIN PASTEL PER KATEGORI (Katalog Pakaian & Look) ===== -->
+    <color name="tile_top">#F5DDD1</color>        <!-- Atasan -->
+    <color name="tile_bottom">#D7E3D4</color>     <!-- Bawahan -->
+    <color name="tile_outer">#F1E6CA</color>      <!-- Luaran / Jaket -->
+    <color name="tile_dress">#E5DDF0</color>      <!-- Terusan / Dress -->
+    <color name="tile_shoes">#D8E4EE</color>      <!-- Sepatu -->
+    <color name="tile_accessory">#E4E6EB</color>  <!-- Aksesori -->
+
+    <!-- ===== 7. WARNA STATUS & FAVORIT ===== -->
+    <color name="error_red">#B3261E</color>
+    <color name="error_soft_bg">#FCECEB</color>
+    <color name="success_green">#4D6B3C</color>
+    <color name="success_soft_bg">#E9F0E4</color>
+    <color name="favorite_red">#C0392B</color>
+
+    <!-- ===== 8. WARNA TRANSPARAN & OVERLAY ===== -->
+    <color name="overlay_dark">#66000000</color>
+    <color name="overlay_scrim">#8C1C140F</color>
+    <color name="frosted_white">#E6FFFFFF</color>
+
+</resources>

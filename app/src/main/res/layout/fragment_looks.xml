@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    FILE: fragment_looks.xml
+    FUNGSI: Layout layar Looks dengan 2 tab: Koleksi dan Kalender.
+
+    STRUKTUR (dari atas ke bawah):
+    1. Header: judul "Looks" + ikon pengaturan
+    2. TabLayout: 2 tab (Koleksi | Kalender)
+    3. FrameLayout sebagai container:
+       - RecyclerView Koleksi (awalnya VISIBLE)
+       - RecyclerView Kalender (awalnya GONE)
+       - Empty state Koleksi (awalnya GONE)
+
+    CARA KERJA TAB:
+    Saat user klik tab "Koleksi" -> rv_koleksi VISIBLE, layout_kalender GONE.
+    Saat user klik tab "Kalender" -> layout_kalender VISIBLE, rv_koleksi GONE.
+
+    CATATAN:
+    Semua teks dari strings.xml (poin 3.6 UAS).
+    ConstraintLayout + dp/sp agar tidak rusak di semua layar.
+    Tema krem dan cokelat, bebas tema Natal.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cream_background">
+
+    <!-- ===== HEADER ===== -->
+    <TextView
+        android:id="@+id/tv_judul"
+        style="@style/TextAppearance.OutfitKu.HeadlineSerif"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_l"
+        android:layout_marginTop="@dimen/spacing_l"
+        android:text="@string/title_looks"
+        android:textSize="24sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/iv_pengaturan"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_marginEnd="@dimen/spacing_l"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/title_pengaturan"
+        android:padding="4dp"
+        android:src="@drawable/ic_settings"
+        app:layout_constraintBottom_toBottomOf="@id/tv_judul"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tv_judul"
+        app:tint="@color/text_main" />
+
+    <!-- ===== TAB LAYOUT: 2 tab (Koleksi | Kalender) ===== -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tab_layout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_l"
+        android:layout_marginTop="@dimen/spacing_m"
+        android:layout_marginEnd="@dimen/spacing_l"
+        android:background="@color/cream_background"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_judul"
+        app:tabIndicatorColor="@color/brown_primary"
+        app:tabSelectedTextColor="@color/brown_primary"
+        app:tabTextColor="@color/text_secondary" />
+
+    <!-- ===== CONTAINER: menampung 2 RecyclerView yang di-toggle ===== -->
+    <FrameLayout
+        android:id="@+id/container_tab"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/spacing_m"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tab_layout">
+
+        <!-- 1. RECYCLERVIEW KOLEKSI (tampil saat tab Koleksi aktif) -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_koleksi"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingStart="@dimen/spacing_l"
+            android:paddingEnd="@dimen/spacing_l"
+            android:paddingBottom="16dp" />
+
+        <!-- 2. EMPTY STATE KOLEKSI (tampil saat belum ada look tersimpan) -->
+        <LinearLayout
+            android:id="@+id/layout_kosong_koleksi"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="32dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:contentDescription="@string/empty_koleksi_title"
+                android:src="@drawable/bg_hanger"
+                app:tint="@color/text_secondary" />
+
+            <TextView
+                android:id="@+id/tv_kosong_koleksi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_m"
+                android:gravity="center"
+                android:text="@string/empty_koleksi_title"
+                android:textColor="@color/text_main"
+                android:textSize="@dimen/text_size_large"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_s"
+                android:gravity="center"
+                android:text="@string/empty_koleksi_desc"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_size_medium" />
+        </LinearLayout>
+
+        <!-- 3. LAYOUT KALENDER (awalnya GONE, tampil saat tab Kalender aktif) -->
+        <LinearLayout
+            android:id="@+id/layout_kalender"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_l"
+            android:visibility="gone">
+
+            <!-- Baris kontrol bulan (panah + judul) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:layout_marginBottom="16dp">
+
+                <TextView
+                    android:id="@+id/btn_prev"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:gravity="center"
+                    android:text="◀"
+                    android:textColor="@color/brown_primary"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/tv_bulan_tahun"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Desember 2026"
+                    android:textColor="@color/text_main"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btn_next"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:gravity="center"
+                    android:text="▶"
+                    android:textColor="@color/brown_primary"
+                    android:textSize="20sp" />
+            </LinearLayout>
+
+            <!-- Header nama hari (Mulai Senin) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="7"
+                android:layout_marginBottom="8dp">
+
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="@string/hari_sen" android:textColor="@color/text_secondary" android:textSize="12sp" android:textStyle="bold"/>
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="@string/hari_sel" android:textColor="@color/text_secondary" android:textSize="12sp" android:textStyle="bold"/>
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="@string/hari_rab" android:textColor="@color/text_secondary" android:textSize="12sp" android:textStyle="bold"/>
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="@string/hari_kam" android:textColor="@color/text_secondary" android:textSize="12sp" android:textStyle="bold"/>
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="@string/hari_jum" android:textColor="@color/text_secondary" android:textSize="12sp" android:textStyle="bold"/>
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="@string/hari_sab" android:textColor="@color/brown_primary" android:textSize="12sp" android:textStyle="bold"/>
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="@string/hari_min" android:textColor="@color/brown_primary" android:textSize="12sp" android:textStyle="bold"/>
+            </LinearLayout>
+
+            <!-- Grid kalender -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_kalender"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- ===== LOADING ===== -->
+    <ProgressBar
+        android:id="@+id/progress_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikon Sparkles (Buat Outfit) seperti inspirasi editorial -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M11,3 L12.8,8.2 L18,10 L12.8,11.8 L11,17 L9.2,11.8 L4,10 L9.2,8.2 Z"
+        android:strokeWidth="1.9"
+        android:strokeColor="#000000"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M18.5,14 L19.4,16.6 L22,17.5 L19.4,18.4 L18.5,21 L17.6,18.4 L15,17.5 L17.6,16.6 Z"
+        android:strokeWidth="1.6"
+        android:strokeColor="#000000"
+        android:strokeLineJoin="round" />
+</vector>

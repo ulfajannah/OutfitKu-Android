@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    FILE: item_hari.xml (EDIT - hapus default text "1")
+    FUNGSI: Satu kotak tanggal di kalender.
+    PERBAIKAN: android:text="1" DIHAPUS karena angka diisi lewat
+    onBindViewHolder. Kalau dibiarkan, kotak kosong akan ikut tampil "1".
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="4dp">
+
+    <TextView
+        android:id="@+id/tv_angka_hari"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:textColor="@color/text_main"
+        android:textSize="16sp"
+        android:background="@drawable/bg_avatar"
+        android:backgroundTint="@color/white_surface" />
+
+    <!-- Titik indikator (muncul jika ada outfit di tanggal ini) -->
+    <View
+        android:id="@+id/view_titik"
+        android:layout_width="6dp"
+        android:layout_height="6dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="4dp"
+        android:background="@color/brown_primary"
+        android:visibility="gone" />
+</FrameLayout>

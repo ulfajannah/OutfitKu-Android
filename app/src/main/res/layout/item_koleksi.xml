@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    FILE: item_koleksi.xml (FINAL - foto tidak menimpa teks)
+    FUNGSI: Layout 1 kartu look di tab Koleksi.
+
+    PERBAIKAN DARI VERSI SEBELUM:
+    - Foto 1, 2, 3 dikelompokkan dalam LinearLayout (layout_kolase).
+    - Teks (nama, tanggal, jumlah) di-constraint ke END of layout_kolase,
+      BUKAN end of iv_foto1. Ini mencegah foto2 menimpa teks.
+    - Ditambah badge "+N" untuk look dengan >3 pakaian.
+
+    id dibaca KoleksiAdapter.kt: iv_foto1, iv_foto2, iv_foto3,
+    tv_nama_look, tv_tanggal, tv_jumlah_pakaian, iv_hapus, tv_badge_tambahan.
+    Tema krem dan cokelat, bebas tema Natal.
+-->
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    android:clickable="true"
+    android:focusable="true"
+    app:cardBackgroundColor="@color/white_surface"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="2dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/spacing_m">
+
+        <!-- ===== KOLOASE FOTO (dikelompokkan dalam 1 container) ===== -->
+        <LinearLayout
+            android:id="@+id/layout_kolase"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <!-- Foto utama (besar) -->
+            <ImageView
+                android:id="@+id/iv_foto1"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:contentDescription="@string/title_looks"
+                android:scaleType="centerCrop"
+                android:src="@drawable/bg_hanger" />
+
+            <!-- Foto kecil (ditumpuk vertikal di kanan foto1) -->
+            <LinearLayout
+                android:id="@+id/layout_foto_kecil"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/iv_foto2"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:contentDescription="@string/title_looks"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/bg_hanger"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/iv_foto3"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginTop="4dp"
+                    android:contentDescription="@string/title_looks"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/bg_hanger"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Badge "+N" untuk look dengan >3 pakaian -->
+        <TextView
+            android:id="@+id/tv_badge_tambahan"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="-8dp"
+            android:layout_marginTop="-8dp"
+            android:background="@drawable/bg_segmented_pill"
+            android:paddingStart="6dp"
+            android:paddingTop="2dp"
+            android:paddingEnd="6dp"
+            android:paddingBottom="2dp"
+            android:textColor="@color/text_main"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:layout_constraintStart_toEndOf="@id/layout_kolase"
+            app:layout_constraintTop_toTopOf="@id/layout_kolase" />
+
+        <!-- ===== TEKS (di-constraint ke END of layout_kolase) ===== -->
+
+        <!-- NAMA LOOK -->
+        <TextView
+            android:id="@+id/tv_nama_look"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_s"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/text_main"
+            android:textSize="@dimen/text_size_large"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/iv_hapus"
+            app:layout_constraintStart_toEndOf="@id/layout_kolase"
+            app:layout_constraintTop_toTopOf="@id/layout_kolase" />
+
+        <!-- TANGGAL -->
+        <TextView
+            android:id="@+id/tv_tanggal"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_s"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_size_small"
+            app:layout_constraintEnd_toStartOf="@id/iv_hapus"
+            app:layout_constraintStart_toEndOf="@id/layout_kolase"
+            app:layout_constraintTop_toBottomOf="@id/tv_nama_look" />
+
+        <!-- JUMLAH PAKAIAN -->
+        <TextView
+            android:id="@+id/tv_jumlah_pakaian"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_s"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/brown_primary"
+            android:textSize="@dimen/text_size_small"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/iv_hapus"
+            app:layout_constraintStart_toEndOf="@id/layout_kolase"
+            app:layout_constraintTop_toBottomOf="@id/tv_tanggal" />
+
+        <!-- IKON HAPUS -->
+        <ImageView
+            android:id="@+id/iv_hapus"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/btn_hapus"
+            android:padding="4dp"
+            android:src="@android:drawable/ic_menu_delete"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/error_red" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

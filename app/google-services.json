@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "752500633659",
+    "project_id": "outfitku-1",
+    "storage_bucket": "outfitku-1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:752500633659:android:c9d53d3a3134ee11f1ac1e",
+        "android_client_info": {
+          "package_name": "com.ulfa.outfitku"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "752500633659-1kj292iqf13srsk6mlba2h725iong7bt.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ulfa.outfitku",
+            "certificate_hash": "bfbfcfb38539632807c12d34ffe4bf63583e684f"
+          }
+        },
+        {
+          "client_id": "752500633659-9smkkrqjl5f8i2uver6p26l0eiaechn9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBChqZcHMeQ18POiedbG2AqxNDzbrfOxbk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "752500633659-9smkkrqjl5f8i2uver6p26l0eiaechn9.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

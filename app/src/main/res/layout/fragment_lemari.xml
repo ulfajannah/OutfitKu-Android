@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cream_background">
+
+    <!-- ===== HEADER ===== -->
+    <TextView
+        android:id="@+id/tv_judul"
+        style="@style/TextAppearance.OutfitKu.HeadlineSerif"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="18dp"
+        android:layout_marginEnd="8dp"
+        android:text="@string/title_lemari"
+        android:textSize="28sp"
+        app:layout_constraintEnd_toStartOf="@id/btn_urutkan"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_urutkan"
+        style="@style/Widget.OutfitKu.Button.OutlinedPill"
+        android:layout_width="wrap_content"
+        android:layout_height="36dp"
+        android:layout_marginEnd="6dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:minWidth="0dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="14dp"
+        android:text="@string/label_urutkan"
+        android:textSize="12sp"
+        app:icon="@drawable/ic_sort"
+        app:iconPadding="4dp"
+        app:iconSize="16dp"
+        app:iconTint="@color/text_main"
+        app:layout_constraintBottom_toBottomOf="@id/tv_judul"
+        app:layout_constraintEnd_toStartOf="@id/iv_pengaturan"
+        app:layout_constraintTop_toTopOf="@id/tv_judul" />
+
+    <ImageButton
+        android:id="@+id/iv_pengaturan"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="16dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/title_pengaturan"
+        android:src="@drawable/ic_settings"
+        app:layout_constraintBottom_toBottomOf="@id/tv_judul"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tv_judul"
+        app:tint="@color/text_main" />
+
+    <!-- ===== KARTU RINGKASAN LEMARI ===== -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_overview"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="20dp"
+        app:cardBackgroundColor="@color/white_surface"
+        app:cardCornerRadius="18dp"
+        app:cardElevation="0dp"
+        app:strokeColor="@color/outline_soft"
+        app:strokeWidth="1dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_judul">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/TextAppearance.OutfitKu.Eyebrow"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/label_wardrobe_overview" />
+
+                <TextView
+                    android:id="@+id/tv_total"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/text_main"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <ProgressBar
+                android:id="@+id/progress_overview"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="6dp"
+                android:layout_marginTop="8dp"
+                android:max="100"
+                android:progress="0"
+                android:progressBackgroundTint="@color/cream_chip"
+                android:progressTint="@color/espresso_ink" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- ===== PILL SEARCH BAR ===== -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_search"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="20dp"
+        app:cardBackgroundColor="@color/white_surface"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="0dp"
+        app:strokeColor="@color/outline_soft"
+        app:strokeWidth="1dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/card_overview">
+
+        <androidx.appcompat.widget.SearchView
+            android:id="@+id/search_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            app:iconifiedByDefault="false"
+            app:queryBackground="@android:color/transparent"
+            app:queryHint="@string/hint_cari_pakaian" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- ===== CHIP KATEGORI ===== -->
+    <HorizontalScrollView
+        android:id="@+id/scroll_kategori"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:scrollbars="none"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/card_search">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chip_group_kategori"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_semua"
+                style="@style/Widget.OutfitKu.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="@string/filter_semua" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_atasan"
+                style="@style/Widget.OutfitKu.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/filter_atasan" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_bawahan"
+                style="@style/Widget.OutfitKu.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/filter_bawahan" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_outer"
+                style="@style/Widget.OutfitKu.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/filter_outer" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_dress"
+                style="@style/Widget.OutfitKu.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/filter_dress" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_sepatu"
+                style="@style/Widget.OutfitKu.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/filter_sepatu" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_aksesoris"
+                style="@style/Widget.OutfitKu.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/filter_aksesoris" />
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
+
+    <!-- ===== CHIP WARNA ===== -->
+    <HorizontalScrollView
+        android:id="@+id/scroll_warna"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:scrollbars="none"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/scroll_kategori">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chip_group_warna"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_warna_semua"
+                style="@style/Widget.OutfitKu.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="@string/filter_semua" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_hitam"
+                style="@style/Widget.OutfitKu.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/warna_hitam" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_putih"
+                style="@style/Widget.OutfitKu.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/warna_putih" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_abu"
+                style="@style/Widget.OutfitKu.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/warna_abu" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_krem"
+                style="@style/Widget.OutfitKu.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/warna_krem" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_cokelat"
+                style="@style/Widget.OutfitKu.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/warna_cokelat" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_navy"
+                style="@style/Widget.OutfitKu.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/warna_navy" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_biru"
+                style="@style/Widget.OutfitKu.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/warna_biru" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_hijau"
+                style="@style/Widget.OutfitKu.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/warna_hijau" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_merah"
+                style="@style/Widget.OutfitKu.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/warna_merah" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_oranye"
+                style="@style/Widget.OutfitKu.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/warna_oranye" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_kuning"
+                style="@style/Widget.OutfitKu.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/warna_kuning" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_ungu"
+                style="@style/Widget.OutfitKu.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/warna_ungu" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_pink"
+                style="@style/Widget.OutfitKu.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/warna_pink" />
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
+
+    <!-- ===== GRID KATALOG PAKAIAN ===== -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_pakaian"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:clipToPadding="false"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="88dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/scroll_warna" />
+
+    <!-- ===== EMPTY STATE ===== -->
+    <LinearLayout
+        android:id="@+id/layout_kosong"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/scroll_warna">
+
+        <FrameLayout
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:background="@drawable/bg_segmented_pill">
+
+            <ImageView
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/empty_lemari_title"
+                android:src="@drawable/ic_hanger_logo"
+                app:tint="@color/brown_primary" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tv_kosong"
+            style="@style/TextAppearance.OutfitKu.HeadlineSerif"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:text="@string/empty_lemari_title"
+            android:textSize="20sp" />
+
+        <TextView
+            android:id="@+id/tv_kosong_desc"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:text="@string/empty_lemari_desc"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_size_medium" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_tambah_pertama"
+            style="@style/Widget.OutfitKu.Button.CamelPill"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginTop="18dp"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:text="@string/btn_tambah_pertama" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_reset_filter"
+            style="@style/Widget.OutfitKu.Button.OutlinedPill"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginTop="14dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:text="@string/btn_reset_filter"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- ===== FAB TAMBAH PAKAIAN ===== -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fab_tambah"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="16dp"
+        android:contentDescription="@string/title_tambah_pakaian"
+        android:text="@string/btn_add_short"
+        android:textColor="@color/espresso_ink"
+        android:textStyle="bold"
+        app:backgroundTint="@color/camel_accent"
+        app:icon="@drawable/ic_add"
+        app:iconTint="@color/espresso_ink"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:strokeColor="@color/espresso_ink"
+        app:strokeWidth="1.5dp" />
+
+    <ProgressBar
+        android:id="@+id/progress_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:indeterminateTint="@color/camel_accent"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

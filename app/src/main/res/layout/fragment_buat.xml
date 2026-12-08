@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    FILE: fragment_buat.xml (FINAL - chip olahraga sejajar + footer urutan)
+    FUNGSI: Layar Generator Outfit dengan logika kombinatorik.
+
+    PERBAIKAN DARI VERSI SEBELUM:
+    1. Chip "Olahraga" dipindah KE DALAM chip_group_acara (sejajar).
+    2. Ditambah ChipGroup "urutan" di bawah RecyclerView.
+    3. Empty state pakai tv_kosong_pesan (bukan hardcode).
+
+    id dibaca BuatFragment.kt: tv_judul, tv_subtitle, tv_label_acara,
+    chip_group_acara, tv_label_mode, radio_group_mode, btn_generate,
+    tv_info_kombinasi, tv_label_urutan, chip_group_urutan, rv_kombinasi,
+    layout_kosong, tv_kosong_pesan, progress_bar.
+    Tema krem dan cokelat, bebas tema Natal.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cream_background">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/spacing_l">
+
+        <!-- JUDUL -->
+        <TextView
+            android:id="@+id/tv_judul"
+            style="@style/TextAppearance.OutfitKu.HeadlineSerif"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/title_buat"
+            android:textSize="24sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_subtitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/subtitle_buat"
+            android:textColor="@color/text_secondary"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_judul" />
+
+        <!-- PILIH ACARA (SEMUA CHIP SEJAJAR, TERMASUP OLAHRAGA) -->
+        <TextView
+            android:id="@+id/tv_label_acara"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_l"
+            android:text="@string/label_pilih_acara"
+            android:textColor="@color/text_main"
+            android:textSize="@dimen/text_size_medium"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_subtitle" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chip_group_acara"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_s"
+            app:singleSelection="true"
+            app:selectionRequired="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_label_acara">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_kasual"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="@string/acara_kasual" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_kerja"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/acara_kerja" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_kencan"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/acara_kencan" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_formal"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/acara_formal" />
+
+            <!-- OLAHRAGA DIPINDAH KE SINI (SEJAJAR DENGAN YANG LAIN) -->
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_olahraga"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/acara_olahraga" />
+        </com.google.android.material.chip.ChipGroup>
+
+        <!-- PILIH MODE KOMBINASI -->
+        <TextView
+            android:id="@+id/tv_label_mode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_m"
+            android:text="@string/label_pilih_mode"
+            android:textColor="@color/text_main"
+            android:textSize="@dimen/text_size_medium"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/chip_group_acara" />
+
+        <RadioGroup
+            android:id="@+id/radio_group_mode"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_s"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_label_mode">
+
+            <RadioButton
+                android:id="@+id/radio_atasan_bawahan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="@string/mode_atasan_bawahan"
+                android:textColor="@color/text_main" />
+
+            <RadioButton
+                android:id="@+id/radio_atasan_bawahan_sepatu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/mode_atasan_bawahan_sepatu"
+                android:textColor="@color/text_main" />
+
+            <RadioButton
+                android:id="@+id/radio_atasan_bawahan_outer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/mode_atasan_bawahan_outer"
+                android:textColor="@color/text_main" />
+
+            <RadioButton
+                android:id="@+id/radio_atasan_bawahan_sepatu_outer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/mode_atasan_bawahan_sepatu_outer"
+                android:textColor="@color/text_main" />
+
+            <RadioButton
+                android:id="@+id/radio_atasan_bawahan_hijab"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/mode_atasan_bawahan_hijab"
+                android:textColor="@color/text_main" />
+
+            <RadioButton
+                android:id="@+id/radio_atasan_bawahan_sepatu_hijab"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/mode_atasan_bawahan_sepatu_hijab"
+                android:textColor="@color/text_main" />
+
+            <RadioButton
+                android:id="@+id/radio_dress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/mode_dress"
+                android:textColor="@color/text_main" />
+
+            <RadioButton
+                android:id="@+id/radio_dress_sepatu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/mode_dress_sepatu"
+                android:textColor="@color/text_main" />
+
+            <RadioButton
+                android:id="@+id/radio_dress_outer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/mode_dress_outer"
+                android:textColor="@color/text_main" />
+        </RadioGroup>
+
+        <!-- TOMBOL RACIK OUTFIT -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_generate"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginTop="@dimen/spacing_l"
+            android:text="@string/btn_racik_outfit"
+            android:textSize="@dimen/text_size_large"
+            app:cornerRadius="28dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/radio_group_mode" />
+
+        <!-- INFO JUMLAH KOMBINASI -->
+        <TextView
+            android:id="@+id/tv_info_kombinasi"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_m"
+            android:gravity="center"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_size_small"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btn_generate" />
+
+        <!-- FOOTER URUTAN (BARU) -->
+        <TextView
+            android:id="@+id/tv_label_urutan"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_m"
+            android:text="@string/label_urutan"
+            android:textColor="@color/text_main"
+            android:textSize="@dimen/text_size_medium"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_info_kombinasi" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chip_group_urutan"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_s"
+            android:visibility="gone"
+            app:singleSelection="true"
+            app:selectionRequired="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_label_urutan">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_urutan_semua"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="@string/urutan_semua" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_urutan_sangat_cocok"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/urutan_sangat_cocok" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_urutan_cocok"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/urutan_cocok" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_urutan_cukup"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/urutan_cukup" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_urutan_kurang"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/urutan_kurang" />
+        </com.google.android.material.chip.ChipGroup>
+
+        <!-- DAFTAR KOMBINASI -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_kombinasi"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_m"
+            android:nestedScrollingEnabled="false"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/chip_group_urutan" />
+
+        <!-- EMPTY STATE -->
+        <LinearLayout
+            android:id="@+id/layout_kosong"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_l"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="32dp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btn_generate">
+
+            <ImageView
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:src="@drawable/bg_hanger"
+                app:tint="@color/text_secondary" />
+
+            <TextView
+                android:id="@+id/tv_kosong_pesan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_m"
+                android:gravity="center"
+                android:textColor="@color/text_main"
+                android:textSize="@dimen/text_size_medium" />
+        </LinearLayout>
+
+        <!-- LOADING -->
+        <ProgressBar
+            android:id="@+id/progress_bar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_l"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btn_generate" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    FILE: activity_main.xml (FINAL - FAB ganda dihapus)
+    FUNGSI: Wadah utama aplikasi dengan floating pill BottomNavigationView
+    dan tombol lingkaran aksen Camel Gold di tengah untuk Buat Outfit.
+
+    PERBAIKAN DARI VERSI SEBELUM:
+    - Hapus FloatingActionButton "fab_buat" yang duplikat dengan
+      "btn_nav_buat_circle". Sekarang hanya ada 1 tombol Buat (lingkaran).
+    - Tombol lingkaran kustom lebih sesuai desain referensi (WearOTO).
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cream_background"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/fragment_container"
+        android:name="androidx.navigation.fragment.NavHostFragment"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:defaultNavHost="true"
+        app:layout_constraintBottom_toTopOf="@id/bottom_nav_wrapper"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:navGraph="@navigation/nav_graph" />
+
+    <!-- Wrapper Floating Pill Bottom Nav -->
+    <FrameLayout
+        android:id="@+id/bottom_nav_wrapper"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:paddingStart="12dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/bottom_nav_card"
+            android:layout_width="match_parent"
+            android:layout_height="68dp"
+            app:cardBackgroundColor="@color/white_surface"
+            app:cardCornerRadius="32dp"
+            app:cardElevation="8dp"
+            app:strokeColor="@color/outline_soft"
+            app:strokeWidth="1dp">
+
+            <com.google.android.material.bottomnavigation.BottomNavigationView
+                android:id="@+id/bottom_navigation"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@android:color/transparent"
+                app:elevation="0dp"
+                app:itemActiveIndicatorStyle="@style/Widget.OutfitKu.BottomNavIndicator"
+                app:itemIconSize="22dp"
+                app:itemIconTint="@color/nav_item_color"
+                app:itemPaddingBottom="8dp"
+                app:itemPaddingTop="8dp"
+                app:itemRippleColor="@color/cream_chip"
+                app:itemTextColor="@color/nav_item_color"
+                app:labelVisibilityMode="labeled"
+                app:menu="@menu/bottom_nav_menu" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Tombol Lingkaran Tengah Aksi Utama: Buat Outfit -->
+        <FrameLayout
+            android:id="@+id/btn_nav_buat_circle"
+            android:layout_width="54dp"
+            android:layout_height="54dp"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="-12dp"
+            android:background="@drawable/bg_circle_create"
+            android:clickable="true"
+            android:contentDescription="@string/nav_buat"
+            android:elevation="12dp"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackgroundBorderless">
+
+            <ImageView
+                android:id="@+id/iv_nav_buat_icon"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/nav_buat"
+                android:src="@drawable/ic_nav_create"
+                app:tint="@color/espresso_ink" />
+
+        </FrameLayout>
+
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

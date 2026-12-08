@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikon sparkles terpadu untuk tombol Buat -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#000000"
+        android:pathData="M11,2 L13.1,7.9 L19,10 L13.1,12.1 L11,18 L8.9,12.1 L3,10 L8.9,7.9 Z M18.5,14 L19.6,17.4 L23,18.5 L19.6,19.6 L18.5,23 L17.4,19.6 L14,18.5 L17.4,17.4 Z" />
+</vector>

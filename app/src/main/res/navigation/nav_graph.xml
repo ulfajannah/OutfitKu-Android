@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/splashFragment">
+
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.ulfa.outfitku.ui.auth.SplashFragment"
+        android:label="Splash"
+        tools:layout="@layout/fragment_splash" />
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.ulfa.outfitku.ui.auth.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login" />
+
+    <fragment
+        android:id="@+id/emailLoginFragment"
+        android:name="com.ulfa.outfitku.ui.auth.EmailLoginFragment"
+        android:label="Login Email"
+        tools:layout="@layout/fragment_email_login" />
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.ulfa.outfitku.ui.auth.RegisterFragment"
+        android:label="Registrasi"
+        tools:layout="@layout/fragment_register" />
+
+    <!-- 5 Tab Utama Bottom Nav -->
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.ulfa.outfitku.ui.home.HomeFragment"
+        android:label="@string/nav_home"
+        tools:layout="@layout/fragment_home" />
+
+    <fragment
+        android:id="@+id/nav_lemari"
+        android:name="com.ulfa.outfitku.ui.lemari.LemariFragment"
+        android:label="@string/nav_lemari"
+        tools:layout="@layout/fragment_lemari" />
+
+    <fragment
+        android:id="@+id/nav_buat"
+        android:name="com.ulfa.outfitku.ui.buat.BuatFragment"
+        android:label="@string/nav_buat"
+        tools:layout="@layout/fragment_buat" />
+
+    <fragment
+        android:id="@+id/nav_looks"
+        android:name="com.ulfa.outfitku.ui.looks.LooksFragment"
+        android:label="@string/nav_looks"
+        tools:layout="@layout/fragment_looks" />
+
+    <fragment
+        android:id="@+id/nav_profil"
+        android:name="com.ulfa.outfitku.ui.profil.ProfilFragment"
+        android:label="@string/nav_profil"
+        tools:layout="@layout/fragment_profil" />
+
+    <!-- Halaman Turunan -->
+    <fragment
+        android:id="@+id/tambahFragment"
+        android:name="com.ulfa.outfitku.ui.tambah.TambahFragment"
+        android:label="Tambah Pakaian"
+        tools:layout="@layout/fragment_tambah">
+        <argument
+            android:name="clothingId"
+            android:defaultValue="-1L"
+            app:argType="long" />
+    </fragment>
+
+
+
+    <fragment
+        android:id="@+id/detailFragment"
+        android:name="com.ulfa.outfitku.ui.detail.DetailFragment"
+        android:label="Detail Pakaian"
+        tools:layout="@layout/fragment_detail">
+        <argument
+            android:name="clothingId"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/detailLookFragment"
+        android:name="com.ulfa.outfitku.ui.looks.DetailLookFragment"
+        android:label="Detail Look"
+        tools:layout="@layout/fragment_detail_look">
+        <argument
+            android:name="outfitId"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/statistikFragment"
+        android:name="com.ulfa.outfitku.ui.statistik.StatistikFragment"
+        android:label="Statistik"
+        tools:layout="@layout/fragment_statistik" />
+
+    <fragment
+        android:id="@+id/pengaturanFragment"
+        android:name="com.ulfa.outfitku.ui.pengaturan.PengaturanFragment"
+        android:label="Pengaturan"
+        tools:layout="@layout/fragment_pengaturan" />
+
+    <fragment
+        android:id="@+id/editProfilFragment"
+        android:name="com.ulfa.outfitku.ui.profil.EditProfilFragment"
+        android:label="Edit Profil"
+        tools:layout="@layout/fragment_edit_profil" />
+
+    <fragment
+        android:id="@+id/bantuanFragment"
+        android:name="com.ulfa.outfitku.ui.info.BantuanFragment"
+        android:label="Bantuan"
+        tools:layout="@layout/fragment_bantuan" />
+
+    <!-- Halaman Pengingat / Notifikasi (diakses dari ikon lonceng) -->
+    <fragment
+        android:id="@+id/pengingatFragment"
+        android:name="com.ulfa.outfitku.ui.pengingat.PengingatFragment"
+        android:label="Pengingat"
+          tools:layout="@layout/fragment_pengingat" />
+
+</navigation>

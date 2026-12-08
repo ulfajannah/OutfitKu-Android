@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    FILE: item_sudah_dipakai.xml
+    FUNGSI: Layout 1 baris daftar "Sudah Dipakai" di Beranda.
+    Menampilkan:
+    - Foto kecil pakaian (kiri)
+    - Nama + kategori/warna (tengah)
+    - Badge "Nx" jumlah hari berbeda (kanan atas)
+    - Chip tanggal pemakaian (bawah, maks 4 + "+N")
+
+    CATATAN:
+    - Chip tanggal dibuat DINAMIS lewat adapter (jumlahnya berubah-ubah),
+      jadi di layout hanya ada ChipGroup kosong sebagai wadah.
+    - "Hari ini" disorot karamel, "Kemarin" biasa, sisanya "Sab 5 Des".
+    - id dibaca SudahDipakaiAdapter.kt: iv_foto, tv_nama, tv_sub,
+      tv_badge_hari, chip_group_tanggal.
+    - Tema krem dan cokelat, bebas tema Natal.
+    - 0 gambar baru (pakai bg_hanger + bg_segmented_pill yang sudah ada).
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:paddingVertical="10dp">
+
+    <!-- FOTO PAKAIAN (kiri) -->
+    <ImageView
+        android:id="@+id/iv_foto"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:background="@color/cream_chip"
+        android:contentDescription="@string/title_looks"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_hanger"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- NAMA PAKAIAN -->
+    <TextView
+        android:id="@+id/tv_nama"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_m"
+        android:layout_marginEnd="@dimen/spacing_s"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/text_main"
+        android:textSize="@dimen/text_size_medium"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/tv_badge_hari"
+        app:layout_constraintStart_toEndOf="@id/iv_foto"
+        app:layout_constraintTop_toTopOf="@id/iv_foto" />
+
+    <!-- SUB: kategori · warna -->
+    <TextView
+        android:id="@+id/tv_sub"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_m"
+        android:layout_marginTop="2dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/text_secondary"
+        android:textSize="@dimen/text_size_small"
+        app:layout_constraintEnd_toEndOf="@id/tv_nama"
+        app:layout_constraintStart_toEndOf="@id/iv_foto"
+        app:layout_constraintTop_toBottomOf="@id/tv_nama" />
+
+    <!-- BADGE "Nx" jumlah hari berbeda -->
+    <TextView
+        android:id="@+id/tv_badge_hari"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_segmented_pill"
+        android:paddingStart="8dp"
+        android:paddingTop="3dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="3dp"
+        android:text="1x"
+        android:textColor="@color/brown_primary"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/iv_foto"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/iv_foto" />
+
+    <!-- CHIP TANGGAL (wadah, diisi dinamis oleh adapter) -->
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/chip_group_tanggal"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_m"
+        android:layout_marginTop="6dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/iv_foto"
+        app:layout_constraintTop_toBottomOf="@id/tv_sub"
+        app:singleLine="false" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

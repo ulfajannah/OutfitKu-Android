@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    FILE: dimens.xml
+    FUNGSI: Standar jarak (spacing), ukuran teks, dan radius kartu di seluruh OutfitKu.
+-->
+<resources>
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_s">8dp</dimen>
+    <dimen name="spacing_m">16dp</dimen>
+    <dimen name="spacing_l">24dp</dimen>
+    <dimen name="spacing_xl">32dp</dimen>
+
+    <dimen name="text_size_xs">11sp</dimen>
+    <dimen name="text_size_small">12sp</dimen>
+    <dimen name="text_size_medium">14sp</dimen>
+    <dimen name="text_size_large">16sp</dimen>
+    <dimen name="text_size_xlarge">20sp</dimen>
+    <dimen name="text_size_headline">28sp</dimen>
+
+    <dimen name="card_corner_radius">18dp</dimen>
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="bottom_nav_clearance">96dp</dimen>
+</resources>

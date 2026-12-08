@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    FILE: values-night/colors.xml
+    FUNGSI: Palet warna Dark Mode (Warm Espresso Dark).
+    Menjaga kenyamanan mata di malam hari tanpa meninggalkan identitas hangat OutfitKu.
+-->
+<resources>
+
+    <!-- ===== 1. WARNA LATAR ===== -->
+    <color name="cream_background">#171310</color>
+    <color name="cream_chip">#28211C</color>
+    <color name="surface_elevated">#221C18</color>
+
+    <!-- ===== 2. WARNA KARTU & PERMUKAAN ===== -->
+    <color name="white_surface">#201A16</color>
+    <color name="tan_look_card">#4C3723</color>
+    <color name="tan_look_light">#3B2B1C</color>
+    <color name="tan_border">#8E673D</color>
+
+    <!-- ===== 3. WARNA UTAMA & AKSEN ===== -->
+    <color name="camel_accent">#D2A366</color>
+    <color name="espresso_ink">#F2EAE0</color>
+    <color name="brown_primary">#D2A366</color>
+    <color name="brown_pressed">#B6874B</color>
+    <color name="brown_deep">#F6EFE6</color>
+    <color name="terakota_accent">#D2A366</color>
+
+    <!-- ===== 4. WARNA TEKS ===== -->
+    <color name="text_main">#F4EDE4</color>
+    <color name="text_secondary">#AEA296</color>
+    <color name="text_muted">#7E7369</color>
+    <color name="text_on_primary">#1B140F</color>
+
+    <!-- ===== 5. WARNA GARIS & PEMISAH ===== -->
+    <color name="outline_soft">#3B322B</color>
+    <color name="divider_soft">#2F2721</color>
+
+    <!-- ===== 6. UBIN PASTEL ADAPTIF DARK MODE ===== -->
+    <color name="tile_top">#3C2C26</color>
+    <color name="tile_bottom">#2A352A</color>
+    <color name="tile_outer">#3A3324</color>
+    <color name="tile_dress">#332C3C</color>
+    <color name="tile_shoes">#28323B</color>
+    <color name="tile_accessory">#2F3238</color>
+
+    <!-- ===== 7. WARNA STATUS & FAVORIT ===== -->
+    <color name="error_red">#E66B63</color>
+    <color name="error_soft_bg">#3A201E</color>
+    <color name="success_green">#8BB274</color>
+    <color name="success_soft_bg">#243120</color>
+    <color name="favorite_red">#E56558</color>
+
+    <!-- ===== 8. WARNA TRANSPARAN & OVERLAY ===== -->
+    <color name="overlay_dark">#88000000</color>
+    <color name="overlay_scrim">#990F0B08</color>
+    <color name="frosted_white">#D926201B</color>
+
+</resources>

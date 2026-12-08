@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    FILE: item_kombinasi.xml
+    FUNGSI: Layout 1 kartu kombinasi outfit di halaman Buat.
+    Menampilkan:
+    - Foto kecil tiap item (atasan, bawahan, sepatu, dst.)
+    - Persentase kecocokan (badge di pojok kanan atas)
+    - Label kategori (Sangat Cocok / Cocok / Cukup / Kurang)
+    - Nama-nama item
+    - Tombol "Pakai" dan "Simpan"
+    DIGUNAKAN OLEH: KombinasiAdapter di RecyclerView.
+    Tema krem dan cokelat, bebas tema Natal.
+-->
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    android:clickable="true"
+    android:focusable="true"
+    app:cardBackgroundColor="@color/white_surface"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="2dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/spacing_m">
+
+        <!-- BADGE PERSENTASE (pojok kanan atas) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_persen"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/brown_primary"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/tv_persen"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="10dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="4dp"
+                android:text="85%"
+                android:textColor="@color/white_surface"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- LABEL KATEGORI (Sangat Cocok / Cocok / dst.) -->
+        <TextView
+            android:id="@+id/tv_kategori"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Sangat Cocok"
+            android:textColor="@color/brown_primary"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="@id/card_persen"
+            app:layout_constraintTop_toBottomOf="@id/card_persen" />
+
+        <!-- FOTO-FOTO ITEM (grid horizontal kecil) -->
+        <LinearLayout
+            android:id="@+id/layout_foto"
+            android:layout_width="0dp"
+            android:layout_height="80dp"
+            android:layout_marginEnd="@dimen/spacing_m"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toStartOf="@id/card_persen"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/iv_item1"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:background="@color/cream_chip"
+                android:scaleType="centerCrop"
+                android:src="@drawable/bg_hanger" />
+
+            <ImageView
+                android:id="@+id/iv_item2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:background="@color/cream_chip"
+                android:scaleType="centerCrop"
+                android:src="@drawable/bg_hanger" />
+
+            <ImageView
+                android:id="@+id/iv_item3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:background="@color/cream_chip"
+                android:scaleType="centerCrop"
+                android:src="@drawable/bg_hanger"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/iv_item4"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@color/cream_chip"
+                android:scaleType="centerCrop"
+                android:src="@drawable/bg_hanger"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- NAMA-NAMA ITEM -->
+        <TextView
+            android:id="@+id/tv_nama_item"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_s"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="@color/text_main"
+            android:textSize="@dimen/text_size_medium"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/layout_foto" />
+
+        <!-- ALASAN SINGKAT -->
+        <TextView
+            android:id="@+id/tv_alasan"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_size_small"
+            android:textStyle="italic"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_nama_item" />
+
+        <!-- TOMBOL PAKAI & SIMPAN -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_s"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_alasan">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_pakai"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="@string/btn_pakai_hari_ini"
+                android:textSize="12sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_simpan"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="@string/btn_save_look"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>
